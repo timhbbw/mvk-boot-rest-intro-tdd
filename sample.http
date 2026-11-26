@@ -6,4 +6,9 @@
 GET http://localhost:8080/api/movies
 Accept: application/json
 
+
+###
+GET http://localhost:8080/api/ping
+Accept: plain/text
+
 ###

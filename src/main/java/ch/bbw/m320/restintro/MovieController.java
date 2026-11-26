@@ -9,18 +9,22 @@ import java.util.List;
 @RestController
 public class MovieController {
 
-    private final List<MovieDto> movies = new ArrayList<>();
+    private final List<MovieDto> movies = new ArrayList<>(List.of(
+            new MovieDto(0, "Avengers", 2012)
+    ));
 
     @GetMapping(value = "ping", produces = "text/plain")
     public String ping(){
         return "pong";
     }
 
-    @GetMapping("/movies)")
+    @GetMapping("/movies")
     public List<MovieDto> getAllMovies() { return movies;}
 
     @GetMapping("/movies/{id}")
     public MovieDto getMovieById(@PathVariable int id) {
-        return movies.get(0);
+        return movies.get(id);
     }
+
+
 }
