@@ -26,5 +26,12 @@ public class MovieController {
         return movies.get(id);
     }
 
+    @PostMapping("/movies")
+    public MovieDto createMovie(@RequestBody MovieDto movie){
+        var newMovie = new MovieDto(movies.size(), movie.title(), movie.year());
+        movies.add(newMovie);
+        return newMovie;
+    }
+
 
 }
