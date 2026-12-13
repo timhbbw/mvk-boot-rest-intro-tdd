@@ -1,6 +1,7 @@
 package ch.bbw.m320.restintro;
 
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -45,8 +46,15 @@ public class MovieController {
     public ResponseEntity<String> customFuu(){
         HttpHeaders responseheaders = new HttpHeaders();
         responseheaders.set("X-Men", "Wolverine");
-        return new ResponseEntity<String>("bar", responseheaders, 212);
-
+        return new ResponseEntity<>("bar", responseheaders, 212);
     }
 
+    @DeleteMapping("/movies/{id}")
+    public ResponseEntity<Void> deleteMovieById(@PathVariable int id) {
+        if(movies.size() <= id || id < 0) {
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
+        movies.removeIf(movie -> movie.id().equals(id));
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
 }
