@@ -1,5 +1,7 @@
 package ch.bbw.m320.restintro;
 
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -23,7 +25,13 @@ public class MovieController {
 
     @GetMapping("/movies/{id}")
     public MovieDto getMovieById(@PathVariable int id) {
-        return movies.get(id);
+        if(movies.size() <= id || id < 0)
+        {
+            throw new MovieNotFound();
+        }else
+        {
+            return movies.get(id);
+        }
     }
 
     @PostMapping("/movies")
@@ -33,5 +41,12 @@ public class MovieController {
         return newMovie;
     }
 
+    @PatchMapping("/fuu")
+    public ResponseEntity<String> customFuu(){
+        HttpHeaders responseheaders = new HttpHeaders();
+        responseheaders.set("X-Men", "Wolverine");
+        return new ResponseEntity<String>("bar", responseheaders, 212);
+
+    }
 
 }
